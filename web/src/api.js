@@ -1,4 +1,5 @@
 const TOKEN_KEY = "aggro_token"
+const API_BASE = import.meta.env.VITE_API_URL || ""
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY)
 
@@ -13,7 +14,7 @@ export async function api(path, { method = "GET", body, auth = true } = {}) {
     const token = getToken()
     if (auth && token) headers.Authorization = `Bearer ${token}`
 
-    const res = await fetch(`/api/v1${path}`, {
+    const res = await fetch(`${API_BASE}/api/v1${path}`, {
         method,
         headers,
         body: body ? JSON.stringify(body) : undefined
