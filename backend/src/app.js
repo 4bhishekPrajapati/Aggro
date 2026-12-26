@@ -23,10 +23,20 @@ app.use((req, res) => {
 
 // Central error handler (any error passed to next(err) or thrown in async routes)
 app.use((err, req, res, next) => {
-    res.status(err.statusCode || 500).json({
-        success: false,
-        message: err.message || "Internal server error"
-    })
+    let statusCode = err.statusCode || 500
+    let message = err.message || "Internal server error"
+
+    if (err.name === "ValidationError") {
+        statusCode = 400
+        message = Object.values(err.errors).map((e) => e.message).join(", ")
+    }
+    if (err.code === 11000) {
+        statusCode = 409
+        message = `Duplicate value for: ${Object.keys(err.keyValue || {}).join(", ")}`
+    }
+
+    if (statusCode >= 500) console.error(err)
+    res.status(statusCode).json({ success: false, message })
 })
 
 export { app }
