@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react"
 
 export default function Header({ user, onLogout, theme, onToggleTheme }) {
     const [open, setOpen] = useState(false)
+    const [confirmLogout, setConfirmLogout] = useState(false)
     const wrapRef = useRef(null)
 
     useEffect(() => {
@@ -54,7 +55,7 @@ export default function Header({ user, onLogout, theme, onToggleTheme }) {
                                 className="profile-item danger"
                                 onClick={() => {
                                     setOpen(false)
-                                    onLogout()
+                                    setConfirmLogout(true)
                                 }}
                             >
                                 Logout
@@ -63,6 +64,28 @@ export default function Header({ user, onLogout, theme, onToggleTheme }) {
                     )}
                 </div>
             </div>
+            {confirmLogout && (
+                <div className="modal-overlay" onClick={() => setConfirmLogout(false)}>
+                    <div className="modal" onClick={(e) => e.stopPropagation()}>
+                        <h3>Log out?</h3>
+                        <p className="muted">You'll need to log in again to see your tasks and chat.</p>
+                        <div className="modal-actions">
+                            <button className="btn btn-ghost" onClick={() => setConfirmLogout(false)}>
+                                Cancel
+                            </button>
+                            <button
+                                className="btn btn-primary"
+                                onClick={() => {
+                                    setConfirmLogout(false)
+                                    onLogout()
+                                }}
+                            >
+                                Log out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </header>
     )
 }

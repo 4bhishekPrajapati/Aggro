@@ -544,6 +544,10 @@ form {
     margin-bottom: 14px;
 }
 
+.modal .muted {
+    margin-bottom: 16px;
+}
+
 .modal-actions {
     display: flex;
     justify-content: flex-end;
