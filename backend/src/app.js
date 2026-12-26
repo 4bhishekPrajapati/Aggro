@@ -1,6 +1,7 @@
 import express from "express"
 import cors from "cors"
 import userRouter from "./routes/user.routes.js"
+import channelRouter from "./routes/channel.routes.js"
 
 const app = express()
 
@@ -15,6 +16,7 @@ app.use(express.urlencoded({ extended: true, limit: "16kb" }))
 
 // Routes
 app.use("/api/v1/users", userRouter)
+app.use("/api/v1/channels", channelRouter)
 
 // 404 for unknown routes
 app.use((req, res) => {

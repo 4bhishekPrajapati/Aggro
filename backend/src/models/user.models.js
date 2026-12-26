@@ -24,6 +24,12 @@ const userSchema = new mongoose.Schema(
             type: String,
             unique: true,
             sparse: true
+        },
+        // Set from ADMIN_EMAILS in .env on register/login
+        role: {
+            type: String,
+            enum: ["admin", "member"],
+            default: "member"
         }
     },
     { timestamps: true }
