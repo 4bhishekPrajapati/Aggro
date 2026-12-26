@@ -9,6 +9,12 @@ export default function App() {
     const [user, setUser] = useState(null)
     const [loading, setLoading] = useState(!!getToken())
     const [tab, setTab] = useState("deadlines")
+    const [theme, setTheme] = useState(() => localStorage.getItem("aggro_theme") || "light")
+
+    useEffect(() => {
+        document.documentElement.dataset.theme = user ? theme : "light"
+        localStorage.setItem("aggro_theme", theme)
+    }, [theme, user])
 
     useEffect(() => {
         if (!getToken()) return
@@ -17,6 +23,10 @@ export default function App() {
             .catch(() => setToken(null))
             .finally(() => setLoading(false))
     }, [])
+
+    function toggleTheme() {
+        setTheme((t) => (t === "dark" ? "light" : "dark"))
+    }
 
     function handleAuth(data) {
         setToken(data.token)
@@ -34,7 +44,7 @@ export default function App() {
 
     return (
         <div className="app">
-            <Header user={user} onLogout={logout} />
+            <Header user={user} onLogout={logout} theme={theme} onToggleTheme={toggleTheme} />
             <nav className="tabs">
                 <button className={tab === "deadlines" ? "tab active" : "tab"} onClick={() => setTab("deadlines")}>
                     Deadlines

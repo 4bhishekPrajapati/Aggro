@@ -1,4 +1,20 @@
-export default function Header({ user, onLogout }) {
+import { useEffect, useRef, useState } from "react"
+
+export default function Header({ user, onLogout, theme, onToggleTheme }) {
+    const [open, setOpen] = useState(false)
+    const wrapRef = useRef(null)
+
+    useEffect(() => {
+        if (!open) return
+        const close = (e) => {
+            if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false)
+        }
+        document.addEventListener("mousedown", close)
+        return () => document.removeEventListener("mousedown", close)
+    }, [open])
+
+    const initial = (user.name || "?").trim().charAt(0).toUpperCase()
+
     return (
         <header className="header">
             <div>
@@ -12,7 +28,40 @@ export default function Header({ user, onLogout }) {
                         {user.role === "admin" ? "Admin" : "Student"}
                     </span>
                 </div>
-                <button className="btn btn-ghost" onClick={onLogout}>Logout</button>
+                <div className="profile-wrap" ref={wrapRef}>
+                    <button
+                        className="profile-btn"
+                        onClick={() => setOpen((v) => !v)}
+                        title="Profile"
+                        aria-label="Profile menu"
+                        aria-expanded={open}
+                    >
+                        {initial}
+                    </button>
+                    {open && (
+                        <div className="profile-menu">
+                            <button
+                                className="profile-item"
+                                onClick={() => {
+                                    setOpen(false)
+                                    onToggleTheme()
+                                }}
+                            >
+                                <span className="theme-dot" />
+                                <span>{theme === "dark" ? "Light mode" : "Dark mode"}</span>
+                            </button>
+                            <button
+                                className="profile-item danger"
+                                onClick={() => {
+                                    setOpen(false)
+                                    onLogout()
+                                }}
+                            >
+                                Logout
+                            </button>
+                        </div>
+                    )}
+                </div>
             </div>
         </header>
     )

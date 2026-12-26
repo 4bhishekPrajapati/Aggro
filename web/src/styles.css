@@ -1,17 +1,40 @@
 :root {
-    --bg: #f3f5f9;
+    --bg: #ffffff;
     --card: #ffffff;
+    --input-bg: #ffffff;
     --text: #1b2330;
+    --desc-text: #3d4654;
     --muted: #6b7482;
     --line: #e3e7ee;
     --accent: #2563eb;
     --accent-soft: #e8f0fe;
+    --bubble: #eef1f5;
     --danger: #dc2626;
+    --overdue-soft: #fdecec;
     --warn: #b45309;
     --warn-soft: #fff3e0;
     --ok: #15803d;
     --ok-soft: #e7f6ec;
     --radius: 12px;
+}
+
+[data-theme="dark"] {
+    --bg: #0e141f;
+    --card: #161e2c;
+    --input-bg: #101826;
+    --text: #e7ecf4;
+    --desc-text: #c3cddd;
+    --muted: #93a0b5;
+    --line: #273246;
+    --accent: #5b8def;
+    --accent-soft: #1d2b46;
+    --bubble: #222c3e;
+    --danger: #f87171;
+    --overdue-soft: #3a1a1c;
+    --warn: #fbbf24;
+    --warn-soft: #33270f;
+    --ok: #4ade80;
+    --ok-soft: #11291c;
 }
 
 * {
@@ -76,7 +99,9 @@ button {
 .header-user {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
 }
 
 .who {
@@ -120,6 +145,7 @@ button {
     border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: 16px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .btn {
@@ -147,7 +173,7 @@ button {
 .btn-ghost {
     border-color: var(--line);
     color: var(--text);
-    background: #fff;
+    background: var(--card);
 }
 
 .btn-ghost:hover {
@@ -173,6 +199,76 @@ button {
     color: var(--danger);
 }
 
+/* Profile menu */
+.profile-wrap {
+    position: relative;
+    margin-left: 12px;
+}
+
+.profile-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--bubble);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    min-width: 160px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    padding: 6px;
+    z-index: 20;
+    text-align: left;
+}
+
+.profile-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    text-align: left;
+}
+
+.profile-item:hover {
+    background: var(--bubble);
+}
+
+.profile-item.danger {
+    color: var(--danger);
+}
+
+/* Neutral half-filled circle drawn with CSS, exact 16px size */
+.theme-dot {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--muted);
+    border-radius: 50%;
+    background: linear-gradient(90deg, var(--muted) 50%, transparent 50%);
+}
+
+[data-theme="dark"] .theme-dot {
+    background: linear-gradient(270deg, var(--muted) 50%, transparent 50%);
+}
+
 /* ---------- badges / chips ---------- */
 .badge {
     display: inline-block;
@@ -188,7 +284,7 @@ button {
 }
 
 .badge-member {
-    background: #eef1f5;
+    background: var(--bubble);
     color: var(--muted);
 }
 
@@ -221,12 +317,13 @@ button {
 }
 
 .chip-overdue {
-    background: #fdecec;
+    background: var(--overdue-soft);
     color: var(--danger);
 }
 
 /* ---------- auth ---------- */
 .auth-card {
+    position: relative;
     width: 100%;
     max-width: 380px;
     padding: 24px;
@@ -261,7 +358,7 @@ button {
 }
 
 .switch button.active {
-    background: #fff;
+    background: var(--card);
     color: var(--text);
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
@@ -289,8 +386,13 @@ form {
     padding: 9px 10px;
     border: 1px solid var(--line);
     border-radius: 8px;
-    background: #fff;
+    background: var(--input-bg);
     color: var(--text);
+}
+
+.field input::placeholder,
+.chat-form input::placeholder {
+    color: var(--muted);
 }
 
 .field input:focus,
@@ -335,7 +437,7 @@ form {
 
 .pill {
     border: 1px solid var(--line);
-    background: #fff;
+    background: var(--card);
     border-radius: 999px;
     padding: 6px 12px;
     font-size: 13px;
@@ -389,7 +491,7 @@ form {
 
 .desc {
     margin-top: 6px;
-    color: #3d4654;
+    color: var(--desc-text);
     font-size: 14px;
     white-space: pre-line;
 }
@@ -423,8 +525,13 @@ form {
     z-index: 50;
 }
 
+[data-theme="dark"] .modal-overlay {
+    background: rgba(0, 0, 0, 0.6);
+}
+
 .modal {
-    background: #fff;
+    background: var(--card);
+    border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: 20px;
     width: 100%;
@@ -498,7 +605,7 @@ form {
 }
 
 .bubble {
-    background: #eef1f5;
+    background: var(--bubble);
     padding: 8px 12px;
     border-radius: 12px;
     font-size: 14px;
@@ -521,7 +628,7 @@ form {
     gap: 8px;
     padding: 12px;
     border-top: 1px solid var(--line);
-    background: #fff;
+    background: var(--card);
 }
 
 .chat-form input {
@@ -529,6 +636,8 @@ form {
     padding: 10px 12px;
     border: 1px solid var(--line);
     border-radius: 8px;
+    background: var(--input-bg);
+    color: var(--text);
 }
 
 @media (max-width: 480px) {
