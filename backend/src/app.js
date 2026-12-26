@@ -1,7 +1,8 @@
 import express from "express"
 import cors from "cors"
 import userRouter from "./routes/user.routes.js"
-import channelRouter from "./routes/channel.routes.js"
+import postRouter from "./routes/post.routes.js"
+import messageRouter from "./routes/message.routes.js"
 
 const app = express()
 
@@ -16,7 +17,8 @@ app.use(express.urlencoded({ extended: true, limit: "16kb" }))
 
 // Routes
 app.use("/api/v1/users", userRouter)
-app.use("/api/v1/channels", channelRouter)
+app.use("/api/v1/posts", postRouter)
+app.use("/api/v1/messages", messageRouter)
 
 // 404 for unknown routes
 app.use((req, res) => {
@@ -31,6 +33,10 @@ app.use((err, req, res, next) => {
     if (err.name === "ValidationError") {
         statusCode = 400
         message = Object.values(err.errors).map((e) => e.message).join(", ")
+    }
+    if (err.name === "CastError") {
+        statusCode = 400
+        message = `Invalid ${err.path === "_id" ? "id" : err.path}`
     }
     if (err.code === 11000) {
         statusCode = 409

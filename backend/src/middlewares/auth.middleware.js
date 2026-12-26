@@ -23,21 +23,6 @@ const requireAuth = async (req, res, next) => {
     next()
 }
 
-// Same as requireAuth, but never fails: if no valid token, req.user stays undefined
-const optionalAuth = async (req, res, next) => {
-    const [scheme, token] = (req.headers.authorization || "").split(" ")
-    if (scheme === "Bearer" && token) {
-        try {
-            const payload = jwt.verify(token, process.env.JWT_SECRET)
-            const user = await User.findById(payload.userId)
-            if (user) req.user = user
-        } catch {
-            // ignore bad/expired token, treat as guest
-        }
-    }
-    next()
-}
-
 // Use after requireAuth: blocks everyone whose role is not "admin"
 const requireAdmin = (req, res, next) => {
     if (!req.user) throw new ApiError(401, "Login required")
@@ -45,4 +30,4 @@ const requireAdmin = (req, res, next) => {
     next()
 }
 
-export { requireAuth, requireAdmin, optionalAuth }
+export { requireAuth, requireAdmin }

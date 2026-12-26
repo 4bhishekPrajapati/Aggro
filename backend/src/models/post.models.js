@@ -1,8 +1,13 @@
 import mongoose from "mongoose"
 
-const channelSchema = new mongoose.Schema(
+const postSchema = new mongoose.Schema(
     {
-        name: {
+        type: {
+            type: String,
+            enum: ["assignment", "lab"],
+            required: true
+        },
+        title: {
             type: String,
             required: true,
             trim: true
@@ -12,13 +17,14 @@ const channelSchema = new mongoose.Schema(
             trim: true,
             default: ""
         },
-        // 6-char join code, e.g. ASDF31
-        code: {
+        description: {
             type: String,
-            required: true,
-            unique: true,
-            uppercase: true,
-            trim: true
+            trim: true,
+            default: ""
+        },
+        dueDate: {
+            type: Date,
+            required: true
         },
         createdBy: {
             type: mongoose.Schema.Types.ObjectId,
@@ -29,4 +35,6 @@ const channelSchema = new mongoose.Schema(
     { timestamps: true }
 )
 
-export const Channel = mongoose.model("Channel", channelSchema)
+postSchema.index({ dueDate: 1 })
+
+export const Post = mongoose.model("Post", postSchema)
