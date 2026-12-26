@@ -7,7 +7,7 @@ A single-class web app for assignment & lab deadlines and class chat. Built mobi
 | | |
 |---|---|
 | **Web app** | https://web-six-nu-86.vercel.app |
-| **API** | `https://<your-render-service>.onrender.com` *(replace with your Render URL)* |
+| **API** | `https://aggro-hx4h.onrender.com/` |
 | **Health check** | `/api/v1/health` |
 
 ---
