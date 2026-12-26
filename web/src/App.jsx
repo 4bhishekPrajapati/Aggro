@@ -1,0 +1,49 @@
+import { useEffect, useState } from "react"
+import { api, getToken, setToken } from "./api.js"
+import AuthScreen from "./components/AuthScreen.jsx"
+import Header from "./components/Header.jsx"
+import Deadlines from "./components/Deadlines.jsx"
+import Chat from "./components/Chat.jsx"
+
+export default function App() {
+    const [user, setUser] = useState(null)
+    const [loading, setLoading] = useState(!!getToken())
+    const [tab, setTab] = useState("deadlines")
+
+    useEffect(() => {
+        if (!getToken()) return
+        api("/users/me")
+            .then((data) => setUser(data.user))
+            .catch(() => setToken(null))
+            .finally(() => setLoading(false))
+    }, [])
+
+    function handleAuth(data) {
+        setToken(data.token)
+        setUser(data.user)
+    }
+
+    function logout() {
+        setToken(null)
+        setUser(null)
+        setTab("deadlines")
+    }
+
+    if (loading) return <div className="center muted">Loading...</div>
+    if (!user) return <AuthScreen onAuth={handleAuth} />
+
+    return (
+        <div className="app">
+            <Header user={user} onLogout={logout} />
+            <nav className="tabs">
+                <button className={tab === "deadlines" ? "tab active" : "tab"} onClick={() => setTab("deadlines")}>
+                    Deadlines
+                </button>
+                <button className={tab === "chat" ? "tab active" : "tab"} onClick={() => setTab("chat")}>
+                    Class chat
+                </button>
+            </nav>
+            <main>{tab === "deadlines" ? <Deadlines user={user} /> : <Chat user={user} />}</main>
+        </div>
+    )
+}
