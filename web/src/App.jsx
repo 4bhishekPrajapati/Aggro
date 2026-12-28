@@ -4,6 +4,7 @@ import AuthScreen from "./components/AuthScreen.jsx"
 import Header from "./components/Header.jsx"
 import Deadlines from "./components/Deadlines.jsx"
 import Chat from "./components/Chat.jsx"
+import Members from "./components/Members.jsx"
 
 export default function App() {
     const [user, setUser] = useState(null)
@@ -52,8 +53,23 @@ export default function App() {
                 <button className={tab === "chat" ? "tab active" : "tab"} onClick={() => setTab("chat")}>
                     Class chat
                 </button>
+                {user.role === "admin" && (
+                    <button className={tab === "members" ? "tab active" : "tab"} onClick={() => setTab("members")}>
+                        Members
+                    </button>
+                )}
             </nav>
-            <main>{tab === "deadlines" ? <Deadlines user={user} /> : <Chat user={user} />}</main>
+            <main>
+                {tab === "deadlines" ? (
+                    <Deadlines user={user} />
+                ) : tab === "chat" ? (
+                    <Chat user={user} />
+                ) : user.role === "admin" ? (
+                    <Members user={user} />
+                ) : (
+                    <Deadlines user={user} />
+                )}
+            </main>
         </div>
     )
 }

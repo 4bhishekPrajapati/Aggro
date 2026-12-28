@@ -513,6 +513,34 @@ form {
     padding: 32px 0;
 }
 
+/* ---------- members ---------- */
+.member-hint {
+    margin-bottom: 12px;
+}
+
+.member-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.member-info h3 {
+    font-size: 16px;
+}
+
+.member-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.link:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
 /* ---------- modal ---------- */
 .modal-overlay {
     position: fixed;

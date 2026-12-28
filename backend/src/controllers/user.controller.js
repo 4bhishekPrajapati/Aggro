@@ -5,23 +5,15 @@ import { User } from "../models/user.models.js"
 import { ApiError } from "../utils/ApiError.js"
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const ROLES = ["admin", "member"]
 
-// ADMIN_EMAILS in .env: "admin1@gmail.com,admin2@gmail.com"
+// ADMIN_EMAILS in .env: "admin1@gmail.com,admin2@gmail.com" (bootstrap: decides role at signup only)
 const roleFor = (email) => {
     const admins = (process.env.ADMIN_EMAILS || "")
         .split(",")
         .map((e) => e.trim().toLowerCase())
         .filter(Boolean)
     return admins.includes(email) ? "admin" : "member"
-}
-
-// Keep the stored role in sync with ADMIN_EMAILS
-const syncRole = async (user) => {
-    const role = roleFor(user.email)
-    if (user.role !== role) {
-        user.role = role
-        await user.save()
-    }
 }
 
 const signToken = (user) =>
@@ -73,7 +65,6 @@ const login = async (req, res) => {
     const match = await bcrypt.compare(password, user.passwordHash)
     if (!match) throw new ApiError(401, "Invalid email or password")
 
-    await syncRole(user)
     sendAuth(res, 200, user)
 }
 
@@ -107,7 +98,6 @@ const googleLogin = async (req, res) => {
             user.googleId = payload.sub
             await user.save()
         }
-        await syncRole(user)
     } else {
         user = await User.create({
             name: payload.name || email.split("@")[0],
@@ -125,4 +115,27 @@ const me = async (req, res) => {
     res.json({ success: true, data: { user: req.user.toJSON() } })
 }
 
-export { register, login, googleLogin, me }
+// GET /api/v1/users  (admin) — list all users for the members panel
+const listUsers = async (req, res) => {
+    const users = await User.find().sort({ name: 1, createdAt: 1 })
+    res.json({ success: true, data: { users } })
+}
+
+// PATCH /api/v1/users/:id/role  { role: "admin" | "member" }  (admin)
+const updateUserRole = async (req, res) => {
+    const { role } = req.body || {}
+    if (!ROLES.includes(role)) throw new ApiError(400, "role must be 'admin' or 'member'")
+    if (req.params.id === req.user._id.toString()) {
+        throw new ApiError(400, "You cannot change your own role")
+    }
+
+    // select passwordHash so the model's login-method validation passes on save
+    const user = await User.findById(req.params.id).select("+passwordHash")
+    if (!user) throw new ApiError(404, "User not found")
+
+    user.role = role
+    await user.save()
+    res.json({ success: true, data: { user } })
+}
+
+export { register, login, googleLogin, me, listUsers, updateUserRole }

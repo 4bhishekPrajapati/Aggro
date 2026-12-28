@@ -25,7 +25,7 @@ const userSchema = new mongoose.Schema(
             unique: true,
             sparse: true
         },
-        // Set from ADMIN_EMAILS in .env on register/login
+        // Set from ADMIN_EMAILS at signup; after that managed by admins in the app
         role: {
             type: String,
             enum: ["admin", "member"],
