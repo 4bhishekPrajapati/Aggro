@@ -10,6 +10,7 @@ export default function App() {
     const [user, setUser] = useState(null)
     const [loading, setLoading] = useState(!!getToken())
     const [tab, setTab] = useState("deadlines")
+    // tab: "deadlines" | "chat" | "members" (members is opened from the profile menu)
     const [theme, setTheme] = useState(() => localStorage.getItem("aggro_theme") || "light")
 
     useEffect(() => {
@@ -45,7 +46,13 @@ export default function App() {
 
     return (
         <div className="app">
-            <Header user={user} onLogout={logout} theme={theme} onToggleTheme={toggleTheme} />
+            <Header
+                user={user}
+                onLogout={logout}
+                theme={theme}
+                onToggleTheme={toggleTheme}
+                onOpenMembers={() => setTab("members")}
+            />
             <nav className="tabs">
                 <button className={tab === "deadlines" ? "tab active" : "tab"} onClick={() => setTab("deadlines")}>
                     Deadlines
@@ -53,11 +60,6 @@ export default function App() {
                 <button className={tab === "chat" ? "tab active" : "tab"} onClick={() => setTab("chat")}>
                     Class chat
                 </button>
-                {user.role === "admin" && (
-                    <button className={tab === "members" ? "tab active" : "tab"} onClick={() => setTab("members")}>
-                        Members
-                    </button>
-                )}
             </nav>
             <main>
                 {tab === "deadlines" ? (

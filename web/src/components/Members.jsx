@@ -17,7 +17,7 @@ export default function Members({ user }) {
     async function toggleRole(member) {
         const role = member.role === "admin" ? "member" : "admin"
         const action = role === "admin" ? "Make admin" : "Remove admin"
-        if (!window.confirm(`${action}: ${member.name || member.email}?`)) return
+        if (!window.confirm(`${action}: ${member.name}?`)) return
 
         setBusyId(member._id)
         setError("")
@@ -47,7 +47,6 @@ export default function Members({ user }) {
                         <li key={member._id} className="card member-row">
                             <div className="member-info">
                                 <h3>{member.name}</h3>
-                                <span className="subject">{member.email}</span>
                             </div>
                             <div className="member-actions">
                                 <span className={`badge ${member.role === "admin" ? "badge-admin" : "badge-member"}`}>

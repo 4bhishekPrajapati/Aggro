@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 
-export default function Header({ user, onLogout, theme, onToggleTheme }) {
+export default function Header({ user, onLogout, theme, onToggleTheme, onOpenMembers }) {
     const [open, setOpen] = useState(false)
     const [confirmLogout, setConfirmLogout] = useState(false)
     const wrapRef = useRef(null)
@@ -41,6 +41,17 @@ export default function Header({ user, onLogout, theme, onToggleTheme }) {
                     </button>
                     {open && (
                         <div className="profile-menu">
+                            {user.role === "admin" && (
+                                <button
+                                    className="profile-item"
+                                    onClick={() => {
+                                        setOpen(false)
+                                        onOpenMembers()
+                                    }}
+                                >
+                                    Members
+                                </button>
+                            )}
                             <button
                                 className="profile-item"
                                 onClick={() => {
