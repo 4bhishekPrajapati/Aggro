@@ -17,7 +17,7 @@ A single-class web app for assignment & lab deadlines and class chat. Built mobi
 - **Auth:** email/password signup & login, plus Google Sign-In. JWT token returned to the client and sent as `Authorization: Bearer <token>`.
 - **One class, two roles:** everyone logs in. `ADMIN_EMAILS` only bootstraps the first admins at signup; after that the database role is the source of truth and admins manage roles in the app.
   - **Members:** view the deadline feed (`assignment` and `lab` cards sorted by due date) and send/read class chat.
-  - **Admins:** add, edit, and delete deadlines; delete any chat message; open the **Members** tab to promote/demote other users.
+  - **Admins:** add, edit, and delete deadlines; delete any chat message; open the **Members** tab to promote/demote other users. Emails listed in `ADMIN_EMAILS` are **permanent admins** and cannot be demoted.
 - **Deadlines:** title, optional subject & description, `type` (`assignment` | `lab`), required `dueDate`; filter by type.
 - **Class chat:** single shared room, last 100 messages loaded, new messages fetched via polling (`GET /api/v1/messages?after=<id>` every 3s), message limit 1000 chars.
 - **UI/UX:** simple white UI by default; dark mode toggle in the profile menu; logout confirmation popup.
@@ -118,7 +118,7 @@ Protected routes need `Authorization: Bearer <token>`.
 | POST | `/users/google` | none | `{ credential }` (Google ID token) → `{ user, token }` |
 | GET | `/users/me` | user | Current user |
 | GET | `/users` | admin | List all users |
-| PATCH | `/users/:id/role` | admin | `{ role: "admin" \| "member" }` (cannot change own role) |
+| PATCH | `/users/:id/role` | admin | `{ role: "admin" \| "member" }` (cannot change own role; `ADMIN_EMAILS` users cannot be demoted) |
 
 ### Deadlines (Posts)
 | Method | Path | Auth | Body / Notes |

@@ -118,7 +118,15 @@ const me = async (req, res) => {
 // GET /api/v1/users  (admin) — list all users for the members panel
 const listUsers = async (req, res) => {
     const users = await User.find().sort({ name: 1, createdAt: 1 })
-    res.json({ success: true, data: { users } })
+    res.json({
+        success: true,
+        data: {
+            users: users.map((u) => ({
+                ...u.toJSON(),
+                permanentAdmin: roleFor(u.email) === "admin"
+            }))
+        }
+    })
 }
 
 // PATCH /api/v1/users/:id/role  { role: "admin" | "member" }  (admin)
@@ -133,9 +141,19 @@ const updateUserRole = async (req, res) => {
     const user = await User.findById(req.params.id).select("+passwordHash")
     if (!user) throw new ApiError(404, "User not found")
 
+    // Emails in ADMIN_EMAILS are permanent admins (cannot be demoted)
+    if (role !== "admin" && roleFor(user.email) === "admin") {
+        throw new ApiError(400, "This email is a permanent admin and cannot be demoted")
+    }
+
     user.role = role
     await user.save()
-    res.json({ success: true, data: { user } })
+    res.json({
+        success: true,
+        data: {
+            user: { ...user.toJSON(), permanentAdmin: roleFor(user.email) === "admin" }
+        }
+    })
 }
 
 export { register, login, googleLogin, me, listUsers, updateUserRole }

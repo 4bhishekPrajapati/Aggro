@@ -55,6 +55,8 @@ export default function Members({ user }) {
                                 </span>
                                 {member._id === user._id ? (
                                     <span className="muted small">You</span>
+                                ) : member.permanentAdmin && member.role === "admin" ? (
+                                    <span className="muted small">Permanent admin</span>
                                 ) : (
                                     <button
                                         className="link"
