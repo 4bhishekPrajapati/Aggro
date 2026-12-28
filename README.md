@@ -19,6 +19,7 @@ A single-class web app for assignment & lab deadlines and class chat. Built mobi
   - **Members:** view the deadline feed (`assignment` and `lab` cards sorted by due date) and send/read class chat.
   - **Admins:** add, edit, and delete deadlines; delete any chat message; open the **Members** tab to promote/demote other users. Emails listed in `ADMIN_EMAILS` are **permanent admins** and cannot be demoted.
 - **Deadlines:** title, optional subject & description, `type` (`assignment` | `lab`), required `dueDate`; filter by type.
+- **Done tracking:** each student can tick a task as done (stored per user in `completedBy`; the feed returns only your own `completed` flag).
 - **Class chat:** single shared room, last 100 messages loaded, new messages fetched via polling (`GET /api/v1/messages?after=<id>` every 3s), message limit 1000 chars.
 - **UI/UX:** simple white UI by default; dark mode toggle in the profile menu; logout confirmation popup.
 - **Health endpoint:** `GET /api/v1/health` returns `{ "status": "ok" }` for uptime monitors / keep-alive pings.
@@ -126,6 +127,7 @@ Protected routes need `Authorization: Bearer <token>`.
 | GET | `/posts` | user | Optional `?type=assignment\|lab`; sorted by `dueDate` |
 | POST | `/posts` | admin | `{ type, title, subject?, description?, dueDate }` |
 | PATCH | `/posts/:id` | admin | Any subset of fields |
+| PATCH | `/posts/:id/done` | user | `{ done: true \| false }` — mark the task done/undone for yourself |
 | DELETE | `/posts/:id` | admin | Removes the deadline |
 
 ### Chat (Messages)

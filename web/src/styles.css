@@ -489,6 +489,32 @@ form {
     font-size: 17px;
 }
 
+.task-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.done-check {
+    display: inline-flex;
+    align-items: center;
+    padding-top: 2px;
+    cursor: pointer;
+}
+
+.done-check input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.task-done {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
 .desc {
     margin-top: 6px;
     color: var(--desc-text);

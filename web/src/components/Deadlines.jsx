@@ -66,6 +66,19 @@ export default function Deadlines({ user }) {
         }
     }
 
+    async function toggleDone(post) {
+        const done = !post.completed
+        setError("")
+        setPosts((list) => list.map((p) => (p._id === post._id ? { ...p, completed: done } : p)))
+        try {
+            const data = await api(`/posts/${post._id}/done`, { method: "PATCH", body: { done } })
+            setPosts((list) => list.map((p) => (p._id === post._id ? { ...p, completed: data.post.completed } : p)))
+        } catch (e) {
+            setPosts((list) => list.map((p) => (p._id === post._id ? { ...p, completed: post.completed } : p)))
+            setError(e.message)
+        }
+    }
+
     function handleSaved(saved) {
         setPosts((list) => {
             const exists = list.some((p) => p._id === saved._id)
@@ -123,7 +136,20 @@ export default function Deadlines({ user }) {
                                         </div>
                                     )}
                                 </div>
-                                <h3>{post.title}</h3>
+                                <div className="task-title">
+                                    <label
+                                        className="done-check"
+                                        title={post.completed ? "Mark as not done" : "Mark as done"}
+                                    >
+                                        <input
+                                            type="checkbox"
+                                            checked={!!post.completed}
+                                            onChange={() => toggleDone(post)}
+                                            aria-label={post.completed ? `Mark ${post.title} as not done` : `Mark ${post.title} as done`}
+                                        />
+                                    </label>
+                                    <h3 className={post.completed ? "task-done" : ""}>{post.title}</h3>
+                                </div>
                                 {post.description && <p className="desc">{post.description}</p>}
                                 <div className="due">
                                     <span>Due: {formatDue(post.dueDate)}</span>
